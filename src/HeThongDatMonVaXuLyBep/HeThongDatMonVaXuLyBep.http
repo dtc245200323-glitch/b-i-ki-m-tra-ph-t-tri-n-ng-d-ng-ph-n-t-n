@@ -1,6 +1,6 @@
-@HeThongDatMonVaXuLyBep_HostAddress = http://localhost:5227
+@HeThongDatMonVaXuLyBep_HostAddress = http://localhost:5081
 
-GET {{HeThongDatMonVaXuLyBep_HostAddress}}/weatherforecast/
+GET {{HeThongDatMonVaXuLyBep_HostAddress}}/menu
 Accept: application/json
 
 ###
