@@ -28,6 +28,31 @@ dotnet run --project src/HeThongDatMonVaXuLyBep.Client -- http://localhost:5081
 Có thể mở `http://localhost:5081/menu` để xem JSON hoặc dùng file `.http` trong project API.
 Console là giao diện tuần 1; chưa có giao diện web.
 
+## Tuần 2: đặt món và tra cứu đơn
+
+API:
+
+- `GET /menu`: xem món.
+- `POST /orders`: tạo đơn với `customerName`, `customerPhone` và mảng `items` gồm `menuItemId`, `quantity`.
+- `GET /orders`: danh sách đơn mới nhất trước.
+- `GET /orders/{id}`: chi tiết đơn theo GUID.
+
+Ví dụ tạo đơn:
+
+```json
+{
+  "customerName": "Nguyen Van A",
+  "customerPhone": "0901234567",
+  "items": [
+    { "menuItemId": 1, "quantity": 2 },
+    { "menuItemId": 5, "quantity": 1 }
+  ]
+}
+```
+
+API kiểm tra tên/số điện thoại, số lượng, mã món và tình trạng còn món. Dòng trùng món được gộp; tên và giá tại lúc đặt được chụp vào chi tiết đơn. Đơn mới bắt đầu ở `Pending`; tổng tiền được tính từ các dòng chi tiết.
+Client có các chức năng xem thực đơn, đặt món, xem danh sách và xem chi tiết đơn.
+
 ## Database và mô hình dữ liệu
 
 File mặc định: `src/HeThongDatMonVaXuLyBep/data/ordering.db`, được tạo tự động khi API chạy lần đầu.
@@ -49,7 +74,6 @@ API phục vụ HTTP cục bộ ở cổng 5081. Console logging được giữ;
 
 ## Phạm vi các tuần tiếp theo
 
-- Tuần 2: tạo và tra cứu đơn, giỏ món, validation nghiệp vụ.
 - Tuần 3: RabbitMQ, Kitchen Worker.
 - Tuần 4: sự kiện, Notification Service, SignalR.
 - Tuần 5: hủy đơn và xử lý lỗi.

@@ -4,3 +4,28 @@ GET {{HeThongDatMonVaXuLyBep_HostAddress}}/menu
 Accept: application/json
 
 ###
+
+POST {{HeThongDatMonVaXuLyBep_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Nguyen Van A",
+  "customerPhone": "0901234567",
+  "items": [
+    { "menuItemId": 1, "quantity": 2 },
+    { "menuItemId": 5, "quantity": 1 }
+  ]
+}
+
+###
+
+GET {{HeThongDatMonVaXuLyBep_HostAddress}}/orders
+Accept: application/json
+
+###
+
+# Thay GUID bằng id nhận được từ POST /orders.
+GET {{HeThongDatMonVaXuLyBep_HostAddress}}/orders/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
